@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cashier Change Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Cashier Change Trainer</h1>
+      <div class="sub">Round <span id="round">1</span> • Score: <b id="score">0</b></div>
+    </div>
+    <div class="timer">
+      <div class="tlabel">Time</div>
+      <div class="tval"><span id="time">0.0</span>s</div>
+    </div>
+  </header>
+
+  <main class="grid2">
+    <!-- LEFT: Customer + Drawer -->
+    <div class="leftcol">
+      <section class="panel">
+        <div class="ptitle">Customer</div>
+        <div class="kvrow">
+          <div class="kv">
+            <div class="k">Total</div>
+            <div class="v" id="total">$0.00</div>
+          </div>
+          <div class="kv">
+            <div class="k">Paid</div>
+            <div class="v" id="paid">$0.00</div>
+          </div>
+          <div class="kv">
+            <div class="k">Change owed</div>
+            <div class="v good" id="change">$0.00</div>
+          </div>
+        </div>
+
+        <p class="hint">
+          Drag money into the tray to make <b id="goal">$0.00</b>. Faster = more points.
+          <span class="hint2">Tip: On mobile, tap a coin/bill to add it.</span>
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="drawerHeader">
+          <div class="ptitle" style="margin:0;">Cash Drawer</div>
+          <div class="drawerTabs">
+            <button id="tabCoins" class="tabBtn active" type="button">Coins</button>
+            <button id="tabBills" class="tabBtn" type="button">Bills</button>
+          </div>
+        </div>
+
+        <div id="drawerCoins" class="drawer drawerCoins"></div>
+        <div id="drawerBills" class="drawer drawerBills"></div>
+
+        <div class="tinyhint">Drag into the tray. (Touch: tap to add.)</div>
+      </section>
+    </div>
+
+    <!-- RIGHT: Tray -->
+    <section class="panel">
+      <div class="ptitle">Change Tray</div>
+
+      <div id="trayDrop" class="trayDrop">
+        <div class="dropHint">Drop money here</div>
+        <div id="trayList" class="trayList"></div>
+      </div>
+
+      <div class="trayFooter">
+        <div>
+          <div class="k">Tray total</div>
+          <div class="v" id="trayTotal">$0.00</div>
+        </div>
+
+        <div class="btnrow">
+          <button id="clearBtn" class="btn" type="button">Clear</button>
+          <button id="submitBtn" class="btn btnGood" type="button">Submit</button>
+          <button id="nextBtn" class="btn" type="button">Next</button>
+        </div>
+      </div>
+
+      <div id="status" class="status hidden"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
